@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payout Rail — powered by MultiHopper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============== NAV ============== -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">
+        <span class="logo-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="navGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop stop-color="#8a7bff" /><stop offset="1" stop-color="#22d3ee" /></linearGradient></defs><circle cx="4.5" cy="12" r="2.5" fill="url(#navGrad)" /><circle cx="12" cy="4.5" r="2.5" fill="url(#navGrad)" /><circle cx="12" cy="19.5" r="2.5" fill="url(#navGrad)" /><circle cx="19.5" cy="12" r="2.5" fill="url(#navGrad)" /><path d="M6.6 10.6L10 6M14 6l3.4 4.6M14 18l3.4-4.6M10 18l-3.4-4.6" stroke="url(#navGrad)" stroke-width="1.4" stroke-linecap="round" /></svg></span>
+        Payout Rail
+      </a>
+      <div class="nav-links">
+        <a href="https://dev-docs.multihopper.com" target="_blank" rel="noopener">MultiHopper Docs</a>
+        <a href="#app" class="nav-cta">Launch App</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============== HERO ============== -->
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <span class="eyebrow"><span class="dot"></span> Live on Solana devnet</span>
+      <h1 class="hero-title">Pay many wallets.<br />One transaction.<br /><span class="grad-text">Fully on-chain.</span></h1>
+      <p class="hero-sub">
+        Payout Rail routes payroll, creator payouts, and contributor distributions through
+        <strong>MultiHopper</strong>'s on-chain hop protocol — up to 20 recipients per transfer,
+        settled with cryptographic guarantees instead of a trusted intermediary.
+      </p>
+      <div class="hero-ctas">
+        <a href="#app" class="btn-primary btn-lg">Launch App ↓</a>
+        <a href="https://dev-docs.multihopper.com" target="_blank" rel="noopener" class="btn-secondary btn-lg">Read the protocol docs</a>
+      </div>
+
+      <!-- Hop-flow diagram -->
+      <div class="flow-diagram" aria-hidden="true">
+        <div class="flow-node sender">
+          <span class="flow-label">Sender</span>
+        </div>
+        <svg class="flow-line" viewBox="0 0 600 40" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="flowGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#8a7bff" />
+              <stop offset="1" stop-color="#22d3ee" />
+            </linearGradient>
+          </defs>
+          <path d="M0 20 H600" stroke="url(#flowGrad)" stroke-width="2" stroke-dasharray="6 8" class="flow-dash" />
+        </svg>
+        <div class="flow-node hop">1</div>
+        <div class="flow-node hop">2</div>
+        <div class="flow-node hop">3</div>
+        <div class="flow-node recipient">
+          <span class="flow-label">Recipients</span>
+        </div>
+      </div>
+      <p class="flow-caption">Each hop is a scheduled, on-chain transfer — enforced by the smart contract, not by trust.</p>
+    </div>
+
+    <!-- Stats strip -->
+    <div class="stats-strip">
+      <div class="stat"><span class="stat-value">20</span><span class="stat-label">Recipients per transfer</span></div>
+      <div class="stat"><span class="stat-value">100%</span><span class="stat-label">Non-custodial</span></div>
+      <div class="stat"><span class="stat-value">7</span><span class="stat-label">Default routing hops</span></div>
+      <div class="stat"><span class="stat-value">0</span><span class="stat-label">Private keys held by us</span></div>
+    </div>
+  </header>
+
+  <!-- ============== HOW IT WORKS ============== -->
+  <section class="section">
+    <div class="section-inner">
+      <span class="section-eyebrow">How it works</span>
+      <h2 class="section-title">Four steps, one signature flow</h2>
+      <p class="section-sub">Every payout follows the same sequence MultiHopper enforces on-chain — nothing here is custom to this app.</p>
+
+      <div class="how-grid">
+        <div class="how-card">
+          <div class="how-number">01</div>
+          <h3>Connect your wallet</h3>
+          <p>Phantom connects directly in your browser. Payout Rail never requests or stores your private key — it only ever sees your public address.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-number">02</div>
+          <h3>Add recipients</h3>
+          <p>Enter up to 20 wallet addresses and amounts. Everything is validated against real Solana address format before you can continue.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-number">03</div>
+          <h3>Review the exact cost</h3>
+          <p>MultiHopper's live fee schedule returns the precise protocol fee and required balance — quoted, not estimated, before you sign anything.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-number">04</div>
+          <h3>Sign and settle</h3>
+          <p>Approve two wallet prompts. MultiHopper's smart contracts route the payout through a scheduled hop sequence and settle it on-chain.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== TRUST / SECURITY ============== -->
+  <section class="section section-alt">
+    <div class="section-inner">
+      <span class="section-eyebrow">Security model</span>
+      <h2 class="section-title">Nothing here asks you to trust us</h2>
+      <p class="section-sub">Fund safety comes from MultiHopper's on-chain programs, not from this app, a server, or a keeper bot.</p>
+
+      <div class="trust-grid">
+        <div class="trust-row">
+          <span class="trust-label">This server</span>
+          <span class="trust-value">Builds unsigned transactions only — cannot move funds without your signature</span>
+        </div>
+        <div class="trust-row">
+          <span class="trust-label">Intermediate hops</span>
+          <span class="trust-value">Never hold the real asset — only a locked, 1:1-backed wrapper token moves between them</span>
+        </div>
+        <div class="trust-row">
+          <span class="trust-label">Keeper network</span>
+          <span class="trust-value">Permissionless — anyone can execute a scheduled hop, no single operator can stall or redirect one</span>
+        </div>
+        <div class="trust-row">
+          <span class="trust-label">Full architecture</span>
+          <span class="trust-value"><a href="https://dev-docs.multihopper.com/protocol/how-it-works" target="_blank" rel="noopener">Read MultiHopper's protocol docs →</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== APP (wizard) ============== -->
+  <main class="wrap" id="app">
+    <div class="app-heading">
+      <h2 class="app-heading-title">Send a payout</h2>
+      <p class="app-heading-sub">Connect your wallet and pay up to 20 recipients in a single routed transfer.</p>
+      <div class="badges">
+        <span class="badge network" id="networkBadge"><span class="dot"></span> devnet</span>
+        <span class="badge">Non-custodial — you sign every transaction</span>
+      </div>
+    </div>
+
+    <div class="stepper">
+      <div class="step active" data-step="1"><div class="circle">1</div><div class="label">Connect</div></div>
+      <div class="step" data-step="2"><div class="circle">2</div><div class="label">Recipients</div></div>
+      <div class="step" data-step="3"><div class="circle">3</div><div class="label">Review</div></div>
+      <div class="step" data-step="4"><div class="circle">4</div><div class="label">Send</div></div>
+    </div>
+
+    <!-- Step 1: Connect -->
+    <section class="card" id="panel-connect">
+      <h2>Connect your wallet</h2>
+      <p class="hint">You stay in control the whole time — Payout Rail never holds your keys or your funds. Every transaction is signed by you, in your own wallet.</p>
+      <div class="wallet-row">
+        <span class="wallet-chip" id="walletStatus">Not connected</span>
+        <button class="btn-primary" id="connectBtn">Connect Phantom</button>
+      </div>
+      <div class="inline-error hidden" id="connectError"></div>
+    </section>
+
+    <!-- Step 2: Recipients -->
+    <section class="card hidden" id="panel-recipients">
+      <h2>Who gets paid</h2>
+      <p class="hint">Add each recipient's wallet address and how much SOL they should receive. They'll all be paid in a single routed transfer.</p>
+      <div id="recipients"></div>
+      <button class="btn-secondary" id="addRecipientBtn" type="button">+ Add recipient</button>
+      <div class="total-row">
+        <span class="label">Total to send</span>
+        <span class="value" id="totalAmount">0 SOL</span>
+      </div>
+      <div class="inline-error hidden" id="recipientsError"></div>
+      <div class="btn-row">
+        <button class="btn-primary btn-full" id="toReviewBtn">Continue to review →</button>
+      </div>
+    </section>
+
+    <!-- Step 3: Review / Quote -->
+    <section class="card hidden" id="panel-review">
+      <h2>Review before sending</h2>
+      <p class="hint">This is exactly what MultiHopper will charge — fees are locked in once you confirm.</p>
+      <div class="quote-grid" id="quoteGrid"></div>
+      <div class="inline-error hidden" id="quoteError"></div>
+      <div class="btn-row">
+        <button class="btn-secondary" id="backToRecipientsBtn">← Back</button>
+        <button class="btn-primary btn-full" id="sendBtn">Approve &amp; send payout</button>
+      </div>
+    </section>
+
+    <!-- Step 4: Progress / Result -->
+    <section class="card hidden" id="panel-progress">
+      <h2>Sending your payout</h2>
+      <p class="hint" id="progressHint">Your wallet will prompt you to approve a couple of signatures — this is normal, MultiHopper deploys the route in stages.</p>
+      <div id="resultBanner"></div>
+      <div class="timeline" id="timeline"></div>
+      <details class="tech-log">
+        <summary>Technical log</summary>
+        <pre id="techLog">Waiting…</pre>
+      </details>
+      <div class="btn-row">
+        <button class="btn-secondary btn-full hidden" id="newPayoutBtn">Start another payout</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============== FOOTER ============== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col footer-brand">
+        <div class="nav-brand" style="margin-bottom: 10px;">
+          <span class="logo-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="4.5" cy="12" r="2.5" fill="#8a7bff" /><circle cx="12" cy="4.5" r="2.5" fill="#8a7bff" /><circle cx="12" cy="19.5" r="2.5" fill="#22d3ee" /><circle cx="19.5" cy="12" r="2.5" fill="#22d3ee" /><path d="M6.6 10.6L10 6M14 6l3.4 4.6M14 18l3.4-4.6M10 18l-3.4-4.6" stroke="#6d7599" stroke-width="1.4" stroke-linecap="round" /></svg></span>
+          Payout Rail
+        </div>
+        <p>Non-custodial multi-recipient payouts on Solana, routed through MultiHopper.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="#top">Overview</a>
+        <a href="#app">Launch app</a>
+      </div>
+      <div class="footer-col">
+        <h4>Protocol</h4>
+        <a href="https://dev-docs.multihopper.com" target="_blank" rel="noopener">MultiHopper docs</a>
+        <a href="https://dev-docs.multihopper.com/protocol/how-it-works" target="_blank" rel="noopener">How it works</a>
+        <a href="https://dev-docs.multihopper.com/concepts/security" target="_blank" rel="noopener">Security model</a>
+      </div>
+      <div class="footer-col">
+        <h4>Risk disclosure</h4>
+        <p class="footer-risk">MultiHopper's smart contracts are not yet independently audited. Routing adds on-chain analysis friction — it does not guarantee anonymity. Start with amounts you can afford to lose.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Payout Rail is an independent product built on the MultiHopper API — transfers are created, routed, and settled entirely by MultiHopper's protocol.</span>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/@solana/web3.js@1.95.3/lib/index.iife.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
