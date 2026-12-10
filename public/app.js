@@ -30,6 +30,9 @@ const els = {
   timeline: document.getElementById("timeline"),
   techLog: document.getElementById("techLog"),
   newPayoutBtn: document.getElementById("newPayoutBtn"),
+
+  panelHistory: document.getElementById("panel-history"),
+  historyList: document.getElementById("historyList"),
 };
 
 const panels = {
@@ -153,9 +156,57 @@ async function connectWallet() {
     els.connectBtn.textContent = "Connected ✓";
     els.connectBtn.disabled = true;
     setStep(2);
+    fetchHistory();
   } catch (err) {
     els.connectError.textContent = `Connection failed: ${err.message}`;
     els.connectError.classList.remove("hidden");
+  }
+}
+
+/* ---------- Transfer history ---------- */
+
+function formatHistoryStatus(status) {
+  const labels = {
+    pending: "Pending",
+    processing: "Processing",
+    completed: "Completed",
+    failed: "Failed",
+    refunded: "Refunded",
+    expired: "Expired",
+  };
+  return labels[status] || status;
+}
+
+async function fetchHistory() {
+  if (!walletPublicKey) return;
+  els.panelHistory.classList.remove("hidden");
+  try {
+    const rows = await api(`/api/transfers?wallet=${walletPublicKey}`);
+    if (!rows.length) {
+      els.historyList.innerHTML = `<p class="hint">No transfers yet from this wallet.</p>`;
+      return;
+    }
+    els.historyList.innerHTML = rows
+      .map((r) => {
+        const sol = (Number(r.amount_total_lamports) / 1e9).toFixed(4);
+        const recipientCount = Array.isArray(r.recipients) ? r.recipients.length : 1;
+        const when = new Date(r.created_at).toLocaleString();
+        return `
+          <div class="history-row">
+            <div class="history-main">
+              <span class="history-id">#${r.transfer_id}</span>
+              <span class="history-amount">${sol} SOL → ${recipientCount} recipient${recipientCount === 1 ? "" : "s"}</span>
+            </div>
+            <div class="history-meta">
+              <span class="history-status status-${r.status}">${formatHistoryStatus(r.status)}</span>
+              <span class="history-date">${when}</span>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  } catch (err) {
+    els.historyList.innerHTML = `<p class="hint">Couldn't load transfer history: ${err.message}</p>`;
   }
 }
 
@@ -416,6 +467,7 @@ async function sendPayout() {
       setTimelineState("settle", "done", "Still processing — check back, this is not a failure");
       showResultBanner("success", "Still settling", `Transfer #${transfer.id} is taking a bit longer than usual; it has not failed.`);
     }
+    fetchHistory();
     els.newPayoutBtn.classList.remove("hidden");
   } catch (err) {
     const currentPending = els.timeline.querySelector(".pending");

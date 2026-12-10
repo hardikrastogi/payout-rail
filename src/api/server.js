@@ -10,6 +10,9 @@ import {
   confirmBroadcast,
   getTransfer,
 } from "../multihopper/client.js";
+import { initDb, recordTransfer, updateTransferStatus, listTransfersForWallet } from "../db.js";
+
+const FINAL_STATUSES = ["completed", "failed", "refunded", "expired"];
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "..", "..", "public");
@@ -128,6 +131,14 @@ app.post(
       arrivalSeconds,
       externalId,
     });
+
+    await recordTransfer({
+      transferId: String(result.id),
+      walletAddress: sourceOwner,
+      recipients: destinations || [{ wallet: recipientWallet, amountRaw }],
+      amountTotalLamports: Number(amountRaw),
+    });
+
     res.json(result);
   })
 );
@@ -152,7 +163,24 @@ app.get(
   "/api/transfers/:id",
   asyncRoute(async (req, res) => {
     const result = await getTransfer(Number(req.params.id));
+    if (FINAL_STATUSES.includes(result.status)) {
+      await updateTransferStatus(String(result.id), result.status);
+    }
     res.json(result);
+  })
+);
+
+// Lists a wallet's past transfers from our own database (not MultiHopper's API) so
+// a sender can see their history across visits, independent of browser/localStorage.
+app.get(
+  "/api/transfers",
+  asyncRoute(async (req, res) => {
+    const { wallet } = req.query;
+    if (!wallet || !BASE58_RE.test(wallet)) {
+      return res.status(400).json({ error: "wallet query param is required and must be a valid Solana address" });
+    }
+    const rows = await listTransfersForWallet(wallet);
+    res.json(rows);
   })
 );
 
@@ -167,6 +195,10 @@ app.get("/api/network-config", (req, res) => {
 });
 
 const port = process.env.PORT || 3000;
-app.listen(port, () => {
-  console.log(`Payout web app running at http://localhost:${port}`);
-});
+initDb()
+  .catch((err) => console.error("Database init failed:", err.message))
+  .finally(() => {
+    app.listen(port, () => {
+      console.log(`Payout web app running at http://localhost:${port}`);
+    });
+  });
