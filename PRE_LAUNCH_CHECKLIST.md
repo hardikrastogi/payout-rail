@@ -62,19 +62,26 @@ review step is (re-)entered, not just once per session.
 
 ---
 
-## 3. Cap visibility upfront — ⏳ Not started
+## 3. Cap visibility upfront — ✅ Done
 
 **What it needs to solve:** the 0.5 SOL per-transfer safety cap only
 surfaces as a rejection error *after* someone's already typed an amount and
 tried to submit.
 
-**Plan:** show the cap as hint text directly under the amount input field
-(e.g. "Max 0.5 SOL per transfer while this protocol is new"), pulled live
-from `/api/network-config`'s existing `maxTransferLamports` field — so it
-stays in sync automatically if the cap is ever raised, no hardcoding.
+**What was built:**
+- `public/index.html` — a `capHint` line added under the existing "Total to
+  send" row.
+- `public/app.js` — `updateCapHint()` runs every time the total changes
+  (same trigger as the existing total calculation), reading
+  `networkConfig.maxTransferLamports` (already fetched on page load via
+  `/api/network-config`). Turns red and switches to an "Over the limit…"
+  message if the entered total exceeds the cap.
+- `public/styles.css` — styling for the hint text and its over-cap red
+  state.
 
-**Tools:** none new — the data's already fetched client-side on page load;
-this is just a UI element.
+Stays in sync automatically if the cap is ever changed, since it reads the
+same live config value the backend's validation already uses — no
+hardcoded number duplicated in the frontend.
 
 ---
 
@@ -103,5 +110,5 @@ exists and needs zero new accounts.
 |---|------|--------|
 | 1 | Transfer history | ✅ Done (Postgres-backed, exceeds original plan) |
 | 2 | Risk acknowledgment checkbox | ✅ Done |
-| 3 | Cap visibility upfront | ⏳ Not started |
+| 3 | Cap visibility upfront | ✅ Done |
 | 4 | Operator monitoring/alerting | ⏳ Not started |
