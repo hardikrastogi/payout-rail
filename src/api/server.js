@@ -11,8 +11,10 @@ import {
   getTransfer,
 } from "../multihopper/client.js";
 import { initDb, recordTransfer, updateTransferStatus, listTransfersForWallet } from "../db.js";
+import { notifyAdmin } from "../alert.js";
 
 const FINAL_STATUSES = ["completed", "failed", "refunded", "expired"];
+const FAILURE_STATUSES = ["failed", "refunded", "expired"];
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "..", "..", "public");
@@ -165,6 +167,9 @@ app.get(
     const result = await getTransfer(Number(req.params.id));
     if (FINAL_STATUSES.includes(result.status)) {
       await updateTransferStatus(String(result.id), result.status);
+    }
+    if (FAILURE_STATUSES.includes(result.status)) {
+      notifyAdmin(`⚠️ Transfer #${result.id} ended as "${result.status}" (network: ${config.network}).`);
     }
     res.json(result);
   })

@@ -46,6 +46,10 @@ export const config = {
     // Optional on purpose: the web app doesn't need a Telegram bot to run.
     // src/bot/index.js validates this itself before starting, with a clear error.
     botToken: process.env.TELEGRAM_BOT_TOKEN || "",
+    // Your own chat ID — where failure alerts from the web app get sent (see src/alert.js).
+    // Separate from botToken because the bot needs both to know *what* account to send
+    // as and *who* to send to.
+    adminChatId: process.env.ADMIN_TELEGRAM_CHAT_ID || "",
   },
 };
 
