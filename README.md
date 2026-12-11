@@ -1,8 +1,11 @@
 # Payout Rail
 
+**Live app:** https://payout-rail-production-802151a1.up.railway.app
+
 A non-custodial multi-recipient payout tool for Solana, built on
 [MultiHopper](https://dev-docs.multihopper.com)'s multi-hop routing protocol — pay up to
 20 wallets in one transfer, with each sender signing from their own connected wallet.
+Currently running live on **Solana mainnet**.
 
 **Read [ARCHITECTURE.md](ARCHITECTURE.md) first** — it explains exactly how MultiHopper
 works under the hood (smart contracts, the wrapper-token mechanism, the full money-flow
