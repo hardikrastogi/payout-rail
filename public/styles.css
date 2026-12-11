@@ -413,6 +413,19 @@ button, a.btn-primary, a.btn-secondary {
 button:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
 .btn-row { display: flex; gap: 10px; margin-top: 14px; }
 
+/* ---------- Risk acknowledgment ---------- */
+.risk-ack {
+  display: flex; align-items: flex-start; gap: 10px;
+  margin-top: 16px; padding: 12px 14px;
+  background: rgba(251, 191, 36, 0.06); border: 1px solid rgba(251, 191, 36, 0.25);
+  border-radius: var(--radius-sm); cursor: pointer;
+}
+.risk-ack input[type="checkbox"] {
+  margin-top: 2px; width: 16px; height: 16px; accent-color: #fbbf24; cursor: pointer; flex-shrink: 0;
+}
+.risk-ack span { font-size: 0.8rem; line-height: 1.55; color: var(--text-dim); }
+.risk-ack strong { color: #fbbf24; font-weight: 600; }
+
 /* ---------- Quote ---------- */
 .quote-grid {
   display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px;

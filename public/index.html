@@ -191,9 +191,13 @@
       <p class="hint">This is exactly what MultiHopper will charge — fees are locked in once you confirm.</p>
       <div class="quote-grid" id="quoteGrid"></div>
       <div class="inline-error hidden" id="quoteError"></div>
+      <label class="risk-ack">
+        <input type="checkbox" id="riskAckCheckbox" />
+        <span>I understand this routes through MultiHopper's smart contracts, which are <strong>not yet independently audited</strong>, and I'm sending an amount I can afford to lose.</span>
+      </label>
       <div class="btn-row">
         <button class="btn-secondary" id="backToRecipientsBtn">← Back</button>
-        <button class="btn-primary btn-full" id="sendBtn">Approve &amp; send payout</button>
+        <button class="btn-primary btn-full" id="sendBtn" disabled>Approve &amp; send payout</button>
       </div>
     </section>
 

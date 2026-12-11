@@ -33,6 +33,8 @@ const els = {
 
   panelHistory: document.getElementById("panel-history"),
   historyList: document.getElementById("historyList"),
+
+  riskAckCheckbox: document.getElementById("riskAckCheckbox"),
 };
 
 const panels = {
@@ -337,6 +339,12 @@ function showResultBanner(kind, title, subtitle) {
     </div>`;
 }
 
+/* ---------- Risk acknowledgment ---------- */
+
+function syncSendBtnState() {
+  els.sendBtn.disabled = !els.riskAckCheckbox.checked;
+}
+
 /* ---------- Send flow ---------- */
 
 async function sendPayout() {
@@ -476,7 +484,7 @@ async function sendPayout() {
     techLog(`ERROR: ${err.message}`);
     els.newPayoutBtn.classList.remove("hidden");
   } finally {
-    els.sendBtn.disabled = false;
+    syncSendBtnState();
   }
 }
 
@@ -494,6 +502,8 @@ async function pollStatus(transferId, attempts = 150) {
 /* ---------- Wiring ---------- */
 
 function resetToStep2() {
+  els.riskAckCheckbox.checked = false;
+  syncSendBtnState();
   setStep(2);
 }
 
@@ -522,8 +532,14 @@ async function init() {
     const ok = await fetchQuote();
     els.toReviewBtn.disabled = false;
     els.toReviewBtn.textContent = "Continue to review →";
-    if (ok) setStep(3);
+    if (ok) {
+      els.riskAckCheckbox.checked = false;
+      syncSendBtnState();
+      setStep(3);
+    }
   });
+
+  els.riskAckCheckbox.addEventListener("change", syncSendBtnState);
 
   els.backToRecipientsBtn.addEventListener("click", () => setStep(2));
   els.sendBtn.addEventListener("click", sendPayout);
