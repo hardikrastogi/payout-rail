@@ -393,6 +393,8 @@ a.btn-primary, a.btn-secondary { display: inline-flex; align-items: center; }
 }
 .total-row .label { color: var(--text-dim); }
 .total-row .value { font-family: var(--font-display); font-weight: 700; font-variant-numeric: tabular-nums; }
+.cap-hint { margin: 6px 0 0; font-size: 0.74rem; color: var(--text-faint); text-align: right; }
+.cap-hint.over-cap { color: #ef4444; font-weight: 600; }
 
 /* ---------- Buttons ---------- */
 button, a.btn-primary, a.btn-secondary {

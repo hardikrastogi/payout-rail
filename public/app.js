@@ -17,6 +17,7 @@ const els = {
   recipients: document.getElementById("recipients"),
   addRecipientBtn: document.getElementById("addRecipientBtn"),
   totalAmount: document.getElementById("totalAmount"),
+  capHint: document.getElementById("capHint"),
   recipientsError: document.getElementById("recipientsError"),
   toReviewBtn: document.getElementById("toReviewBtn"),
 
@@ -103,6 +104,20 @@ function getRecipients() {
 function updateTotal() {
   const total = getRecipients().reduce((sum, r) => sum + (r.amountSol > 0 ? r.amountSol : 0), 0);
   els.totalAmount.textContent = `${total.toFixed(9).replace(/\.?0+$/, "")} SOL`;
+  updateCapHint(total);
+}
+
+function updateCapHint(totalSol) {
+  if (!networkConfig?.maxTransferLamports) {
+    els.capHint.textContent = "";
+    return;
+  }
+  const capSol = networkConfig.maxTransferLamports / 1e9;
+  const overCap = solToLamports(totalSol) > networkConfig.maxTransferLamports;
+  els.capHint.textContent = overCap
+    ? `Over the limit — max ${capSol} SOL per transfer while this protocol is new.`
+    : `Max ${capSol} SOL per transfer while this protocol is new.`;
+  els.capHint.classList.toggle("over-cap", overCap);
 }
 
 function solToLamports(sol) {
